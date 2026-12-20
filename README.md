@@ -1,1 +1,22 @@
-# CS-255-Portfolio
+# CS 255: System Analysis and Design – DriverPass Portfolio
+
+## Project Artifacts
+* **Project One:** `Business Requirements.docx` — Business Requirements Document (functional/nonfunctional requirements, user roles, security, UI specifications, assumptions, limitations, and project Gantt chart)
+* **Project Two:** `System Design Document.docx` — System Design Document (UML Use Case, Activity, Sequence, and Class diagrams, plus technical, hardware, software, and cloud infrastructure requirements)
+
+## Reflection
+
+### Briefly summarize the DriverPass project. Who was the client? What type of system did they want you to design?
+The client for this project was **DriverPass**, a driving school startup founded by Liam. Because over 65% of driver's license applicants fail their local DMV road exam due to relying solely on memorizing written tests rather than structured instruction and practical driving experience, DriverPass needed a cloud-hosted, web-accessible driver education and business management platform. The system was designed to coordinate student registrations, three tiered training packages (Packages One, Two, and Three), a fleet of 10 vehicles and 10 assigned driving instructors, two-hour on-the-road lesson scheduling without double-booking, online classes and DMV-aligned practice exams, role-based access control (RBAC), full audit logging, DMV update notifications, and Excel-compatible reporting.
+
+### What did you do particularly well?
+I did a strong job translating DriverPass's operational needs into clear, actionable documentation across both deliverables. In the Business Requirements Document, I thoroughly defined role-specific capabilities (Owner, IT Officer, Secretary, Drivers, and Customers), security measures (HTTPS/TLS, encryption at rest, brute-force lockout after five failed attempts, and PCI-DSS-compliant payment handling), and a realistic 109-day Gantt chart aligned with project dependencies and client approval milestones. In the System Design Document, I kept all four UML diagram types tightly aligned—Use Case, Activity, Sequence, and Class diagrams—alongside concrete technical requirements like PostgreSQL 16 for ACID compliance, immutable audit logs, and RESTful API architecture.
+
+### If you could choose one part of your work on these documents to revise, what would you pick? How would you improve it?
+If I were to revise one part of my work, I would expand the **pickup/drop-off workflow and edge-case modeling** across both documents. Currently, Version 1.0 restricts a student's drop-off location to match their pickup location, and the sequence diagram focuses primarily on the standard happy path for scheduling a lesson. I would improve this by adding explicit alternate and recovery paths—such as handling dropped connections, session timeouts mid-exam, or failed payment transactions—and scoping out flexible pickup/drop-off addresses for students commuting from school or work.
+
+### How did you interpret the user’s needs and implement them into your system design? Why is it so important to consider the user’s needs when designing?
+I interpreted the users' needs by breaking down the day-to-day responsibilities of every stakeholder—Liam (Owner), Ian (IT Officer), the Secretary, the Driving Instructors, and the Students—and mapping those directly to functional requirements, the student profile and progress dashboard layout, and the UML diagrams. For example, instructors need a fast way to log start/end hours and post-lesson notes, students need clear DMV readiness tracking (such as the 80% benchmark on practice exams), and Ian needs code-free user management and immediate security alerts. Considering user needs during design is critical because even a technically sound system fails if it creates friction, causes scheduling errors, or misses real-world workflows. Designing around users early prevents costly rework and keeps the system intuitive and maintainable.
+
+### How do you approach designing software? What techniques or strategies would you use in the future to analyze and design a system?
+My approach starts with gathering clear functional and nonfunctional requirements and understanding constraints from every stakeholder's perspective before jumping into architecture or code. In future projects, I will continue using structured UML modeling (Use Case, Activity, Sequence, and Class diagrams) paired with relational database design, RBAC planning, and automated CI/CD workflows (like Git and GitHub Actions) to keep development organized. I also plan to build in buffer time for client reviews and scope changes, define error-handling and audit-logging paths up front, and pair developer unit tests with independent QA testing prior to release.
